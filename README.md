@@ -6,6 +6,12 @@
 npx recoilme-pi-preset
 ```
 
+Прямо из репозитория, если не хочется ждать публикации в npm:
+
+```bash
+npx github:recoilme/recoilme-pi-preset
+```
+
 ## Идея
 
 Контекст перестаёт быть окном фиксированного размера, которое обрезается с хвоста. Что оставить, а что убрать, решает сама модель.
@@ -37,8 +43,6 @@ npx recoilme-pi-preset
 
 ```bash
 npx recoilme-pi-preset              # пакеты; про правила спросит
-npx recoilme-pi-preset --rules      # и пакеты, и правила, без вопросов
-npx recoilme-pi-preset --no-rules   # не трогать AGENTS.md и не спрашивать
 npx recoilme-pi-preset --remove     # снять набор
 ```
 

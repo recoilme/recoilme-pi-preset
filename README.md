@@ -58,6 +58,32 @@ pi — это TUI, и половина впечатления — от терм�
 brew install --cask ghostty
 ```
 
+## Ручная установка
+
+Всё то же руками, без установщика.
+
+**Пакеты** — восемь строк `pi install`, по одной на пакет:
+
+```bash
+pi install npm:pi-voice-ru
+pi install npm:pi-memory
+pi install npm:pi-subagents
+pi install npm:pi-web-access
+pi install npm:pi-mcp-adapter
+pi install npm:billion-context
+pi install npm:@narumitw/pi-usage
+pi install npm:pi-zentui
+```
+
+**Правила** — `AGENTS.md` в профиль pi (`~/.pi/agent`, либо путь из `PI_CODING_AGENT_DIR`). Старый файл сначала в бэкап:
+
+```bash
+cp ~/.pi/agent/AGENTS.md ~/.pi/agent/AGENTS.md.bak-$(date +%F)
+curl -fsSL https://raw.githubusercontent.com/recoilme/recoilme-pi-preset/main/AGENTS.md -o ~/.pi/agent/AGENTS.md
+```
+
+Если `AGENTS.md` ещё нет, `cp` выдаст ошибку — это нормально, продолжаем со второй строки.
+
 ## Лицензия
 
 MIT

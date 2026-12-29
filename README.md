@@ -36,12 +36,21 @@ npx recoilme-pi-preset
 ## Команды
 
 ```bash
-npx recoilme-pi-preset            # поставить недостающее
-npx recoilme-pi-preset --remove   # снять набор
-npx recoilme-pi-preset --rules    # положить AGENTS.md (семь правил) в профиль
+npx recoilme-pi-preset              # пакеты; про правила спросит
+npx recoilme-pi-preset --rules      # и пакеты, и правила, без вопросов
+npx recoilme-pi-preset --no-rules   # не трогать AGENTS.md и не спрашивать
+npx recoilme-pi-preset --remove     # снять набор
 ```
 
-Повторный запуск безопасен. `--rules` не перезаписывает существующий `AGENTS.md`.
+Повторный запуск безопасен. По умолчанию установщик спросит, ставить ли правила, покажет разницу с существующим `AGENTS.md` и перезапишет его только по твоему «да», сохранив старый файл в `AGENTS.md.bak-<дата>` рядом. Без интерактивного терминала шаг пропускается.
+
+## Терминал
+
+pi — это TUI, и половина впечатления — от терминала. Беру [Ghostty](https://ghostty.org/download): быстрый, аккуратные шрифты и юникод.
+
+```bash
+brew install --cask ghostty
+```
 
 MCP-серверы и скиллы конкретной машины набор не ставит — их адреса у каждого свои.
 

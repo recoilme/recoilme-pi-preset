@@ -1,0 +1,34 @@
+{
+  "name": "recoilme-pi-preset",
+  "version": "0.1.0",
+  "description": "Набор pi-пакетов одной командой: диктовка, память, субагенты, веб, MCP, контекст",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "preset",
+    "coding-agent"
+  ],
+  "license": "MIT",
+  "bin": {
+    "recoilme-pi-preset": "bin/cli.js"
+  },
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  },
+  "files": [
+    "bin",
+    "skills",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/recoilme/recoilme-pi-preset.git"
+  },
+  "type": "module"
+}

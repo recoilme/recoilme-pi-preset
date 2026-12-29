@@ -12,6 +12,7 @@ const PACKAGES = [
   "npm:pi-web-access",
   "npm:pi-mcp-adapter",
   "npm:billion-context",
+  "npm:@recoilme/pi-collapse",
   "npm:@narumitw/pi-usage",
   "npm:pi-zentui",
 ];

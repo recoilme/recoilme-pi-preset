@@ -30,6 +30,7 @@ npx github:recoilme/recoilme-pi-preset
 | --- | --- |
 | `pi-memory` | память и поиск по прошлому |
 | `billion-context` | сжатие контекста |
+| `@recoilme/pi-collapse` | прошлые ответы в ленте свёрнуты до нескольких строк |
 | `pi-subagents` | субагенты |
 | `pi-web-access` | поиск и чтение веба |
 | `pi-voice-ru` | диктовка голосом, локально, 21 язык |
@@ -62,7 +63,7 @@ brew install --cask ghostty
 
 Всё то же руками, без установщика.
 
-**Пакеты** — восемь строк `pi install`, по одной на пакет:
+**Пакеты** — девять строк `pi install`, по одной на пакет:
 
 ```bash
 pi install npm:pi-voice-ru
@@ -71,6 +72,7 @@ pi install npm:pi-subagents
 pi install npm:pi-web-access
 pi install npm:pi-mcp-adapter
 pi install npm:billion-context
+pi install npm:@recoilme/pi-collapse
 pi install npm:@narumitw/pi-usage
 pi install npm:pi-zentui
 ```

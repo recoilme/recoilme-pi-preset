@@ -1,6 +1,6 @@
 {
   "name": "recoilme-pi-preset",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Набор pi-пакетов одной командой: диктовка, память, субагенты, веб, MCP, контекст",
   "keywords": [
     "pi-package",

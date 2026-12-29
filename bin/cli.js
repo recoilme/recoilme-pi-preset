@@ -23,16 +23,12 @@ const rulesTarget = join(agentDir, "AGENTS.md");
 
 const args = new Set(process.argv.slice(2));
 const remove = args.has("--remove") || args.has("-r");
-const rulesAlways = args.has("--rules");
-const rulesNever = args.has("--no-rules");
 const help = args.has("--help") || args.has("-h");
 
 if (help) {
   console.log(`recoilme-pi-preset — набор pi-пакетов одной командой
 
   npx recoilme-pi-preset              поставить пакеты; про правила спросит
-  npx recoilme-pi-preset --rules      поставить правила AGENTS.md без вопросов
-  npx recoilme-pi-preset --no-rules   не трогать AGENTS.md и не спрашивать
   npx recoilme-pi-preset --remove     снять набор
 
 Пакеты: ${PACKAGES.length}, обновление штатное: pi update --extensions
@@ -56,7 +52,7 @@ for (const source of PACKAGES) {
 }
 console.log(failed.length > 0 ? "" : remove ? "\nНабор снят." : "\nПакеты готовы. Обновление: pi update --extensions");
 
-if (!remove && !rulesNever) await handleRules();
+if (!remove) await handleRules();
 
 if (failed.length > 0) {
   console.error(`\nНе удалось: ${failed.join(", ")}. Повтори команду — установка идемпотентна.`);
@@ -64,12 +60,8 @@ if (failed.length > 0) {
 }
 
 async function handleRules() {
-  if (rulesAlways) {
-    putRules();
-    return;
-  }
   if (!process.stdin.isTTY) {
-    console.log(`\nПравила (AGENTS.md) не ставил: нет интерактивного терминала. Поставить — npx recoilme-pi-preset --rules`);
+    console.log(`\nПравила (AGENTS.md) не ставил: нет интерактивного терминала. Свежая копия: ${rulesSource}`);
     return;
   }
   if (!existsSync(rulesSource)) {
@@ -90,7 +82,7 @@ async function handleRules() {
     console.log(`\nПравила — семь коротких правил работы, применяются ко всем сессиям.`);
     const answer = await ask(`Положить в ${rulesTarget}? [y/N] `);
     if (!/^y(es)?$/i.test(answer.trim())) {
-      console.log(`Пропустил. Поставить позже: npx recoilme-pi-preset --rules`);
+      console.log(`Пропустил. Свежая копия: ${rulesSource}`);
       return;
     }
   }
